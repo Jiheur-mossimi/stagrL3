@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74b9f5, #083358);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 25px;
+    }
+
+    /* 🔥 MAGIC : organisation automatique des champs Django */
+    form p {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    form label {
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    form input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    form input:focus {
+      border-color: #3c9ff5;
+      box-shadow: 0 0 5px rgba(79,172,254,0.5);
+    }
+
+    /* erreurs Django */
+    .errorlist {
+      color: red;
+      font-size: 13px;
+      list-style: none;
+      padding: 0;
+      margin: 5px 0 0;
+    }
+
+    /* cacher les textes d’aide */
+    .helptext {
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #0b2e85;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #214dbc;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #0059ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-container">
+  <h2>Inscription</h2>
+
+  <form method="POST" action="{% url 'inscription' %}">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn">S'inscrire</button>
+
+    <div class="footer">
+      <p>Déjà un compte ? <a href="{% url 'connexion' %}">Se connecter</a></p>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% if c %}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h3>Modification du contact : {{ c.code }}</h3>
+            <form class="forms-sample" action="{% url 'emcategorie' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" class="form-control" id="code" name="code" value="{{ c.code }}">
+                
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" class="form-control" id="nom" name="nom" value="{{ c.nom  }}">
+                </div>
+                <button type="submit" class="btn btn-info mr-2">Valider</button>
+                <button type="reset" class="btn btn-light"><a href="{% url 'categories' %}">Annuler</a></button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title text-dark" _msttexthash="224159" _msthash="96">
+                    <h3>Liste des produits</h3><a href="{% url 'produit' %}">
+                    <button class="btn btn-primary btn-round ms-auto d-flex justify-content-between" data-bs-toggle="modal" data-bs-target="#addRowModal">
+                        <i class="fa fa-plus"></i>
+                        <font _mstmutation="1" _msttexthash="290550" _msthash="483">
+                        Ajouter une ligne
+                        </font>
+                    </button></a>
+                </div>   
+            </div>
+            <div class="card-body">
+                <table class="table mt-3">
+                    <thead>
+                        <tr>
+                            <th scope="col">Code</th>
+                            <th scope="col">libelle</th>
+                            <th scope="col" _msttexthash="133978" _msthash="98">Prix</th>
+                            <th scope="col" _msttexthash="94367" _msthash="99">Catégorie</th>
+                            <th scope="col" _msttexthash="113646" _msthash="100">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for p in produits %}
+                            <tr>
+                                <td>{{ p.code }}</td>
+                                <td>{{ p.libelle }}</td>
+                                <td>{{ p.prix }}</td>
+                                <td>{{ p.categorie }}</td>
+                                <td>
+                                    <a href="{% url 'mproduit' p.code %}">
+                                        <i class="fas fa-pen-square fa-2x text-primary"></i>
+                                    </a>--
+                                    <a href="{% url 'sproduit' p.code %}">
+                                        <i class="fas fa-trash-alt fa-2x text-danger"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

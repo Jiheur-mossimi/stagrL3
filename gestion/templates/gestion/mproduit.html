@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% if p %}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h3>Modification du produit : {{ p.code }}</h3>
+            <form class="forms-sample" action="{% url 'emproduit' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" class="form-control" id="code" name="code" value="{{ p.code }}">
+
+                <div class="form-group">
+                    <label for="libelle">Libelle</label>
+                    <input type="text" class="form-control" id="libelle" name="libelle" value="{{ p.libelle }}">
+                </div>
+                <div class="form-group">
+                    <label for="prix">Prix</label>
+                    <input type="number" class="form-control" id="prix" name="prix" value="{{ p.prix }}">
+                </div>
+                <div class="form-group">
+                    <label for="categorie">Catégorie</label>
+                    <select class="form-control" id="categorie" name="categorie">
+                        <option value="{{ p.categorie }}">Selectionner une catégorie</option>
+                        {% for c in categories %}
+                        <option value="{{ c.code }}" {% if p.categorie == c %} selected {% endif %} >{{ c.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-info mr-2">Valider</button>
+                <button type="reset" class="btn btn-light"><a href="{% url 'produits' %}">Annuler</a></button>
+            </form>
+        </div>
+    </div>
+</div>  
+{% endif %}
+{% endblock content %}

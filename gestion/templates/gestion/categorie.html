@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+        <div class="card">
+            <div class="card-header bg-primary">
+                <div class="card-title text-white">+ Nouvelle Catégorie</div>
+            </div>
+            <form class="forms-sample" method="POST" action="{% url "ecategorie" %}">
+                {% csrf_token %}
+                <div class="card-body">
+                    <div class="form-group">
+                        <label> Code</label>
+                        <input 
+                            type="text" 
+                            name="code"
+                            class="form-control form-control-lg bg-light" id="code" placeholder="Code">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input 
+                            type="text" 
+                            name="nom"
+                            class="form-control form-control-lg bg-light" id="nom" placeholder="Nom">
+                    </div>
+                    <div class="card-action">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            Valider
+                        </button>
+                        <a href="{% url 'categories' %}" class="btn btn-danger btn-lg">
+                            Annuler
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

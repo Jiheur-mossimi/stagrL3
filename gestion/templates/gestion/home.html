@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+          <div class="page-inner">
+            <div
+              class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3">Dashboard</h3>
+                <h5 class="op-7 mb-2">Tableau de Bord administratif</h5>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <a href="{% url 'produits' %}" class="btn btn-label-dark btn-round me-2 btn-white">Add Product</a>
+                <a href="{% url 'categories' %}" class="btn btn-primary btn-round">Add Category</a>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="card card-secondary bg-secondary-gradient">
+                  <div class="card-body skew-shadow">
+                    <h1>Catégories<h1>
+                    <h2 class="py-4 mb-0" _msttexthash="143884" _msthash="136"> {{ ncategorie }} en stock</h2>
+                    <div class="row">
+                      <div class="col-8 pe-0">
+                        <a href="{% url 'categories' %}" class="btn btn-label-dark btn-round me-2 btn-white">Voir</a>
+                      </div>
+                      <div class="col-4 ps-0 text-end">
+                        <i class="fas fa-globe-asia"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card card-secondary bg-secondary-gradient">
+                  <div class="card-body skew-shadow">
+                    <h1>Produits<h1>
+                    <h2 class="py-4 mb-0" _msttexthash="143884" _msthash="136">{{ nproduit }} en stock</h2>
+                    <div class="row">
+                      <div class="col-8 pe-0">
+                        <a href="{% url 'produits' %}" class="btn btn-label-dark btn-round me-2 btn-white">Voir</a>
+                      </div>
+                      <div class="col-4 ps-0 text-end">
+                        <i class="fas fa-globe-asia"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+  </div>
+</div>
+
+{% endblock content %}
